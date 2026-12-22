@@ -86,6 +86,8 @@ function selectAllSongs() {
 
     document.getElementById("allSongsButton").classList.add("active");
 
+    document.getElementById("folderActions").classList.add("d-none");
+
     searchInput.value = "";
 
     renderSongs(songs);
@@ -99,6 +101,8 @@ function selectFolder(folder) {
     document.getElementById("pageTitle").textContent = folder;
 
     document.getElementById("allSongsButton").classList.remove("active");
+
+    document.getElementById("folderActions").classList.remove("d-none");
 
     const filteredSongs = songs.filter(
         song => song.folder === folder
@@ -386,6 +390,44 @@ function renderQueue() {
     if (currentIndex === playbackQueue.length - 1) {
         queueList.textContent = "No upcoming songs";
     }
+}
+
+function playFolder(shuffle) {
+
+    if (selectedFolder === null) {
+        return;
+    }
+
+    const folderSongs = songs.filter(
+        song => song.folder === selectedFolder
+    );
+
+    if (folderSongs.length === 0) {
+        return;
+    }
+
+    // Remember the selected folder's songs
+    activeCollection = [...folderSongs];
+
+    isShuffleEnabled = shuffle;
+
+    if (shuffle) {
+
+        playbackQueue = shuffleArray([...folderSongs]);
+
+    }
+    else {
+
+        playbackQueue = [...folderSongs];
+
+    }
+
+    currentIndex = 0;
+
+    playCurrentSong();
+
+    document.getElementById("playbackStatus").textContent =
+        `Shuffle: ${isShuffleEnabled ? "On" : "Off"} | Repeat: ${repeatMode}`;
 }
 
 // Automatically advance when song ends

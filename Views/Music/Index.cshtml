@@ -37,7 +37,27 @@
         <!-- Main Content -->
         <div class="col-md-10 py-3">
 
-            <h3 id="pageTitle">All Songs</h3>
+            <div class="d-flex justify-content-between align-items-center mb-2">
+
+                <h3 id="pageTitle" class="mb-0">All Songs</h3>
+
+                <div id="folderActions" class="d-none gap-2">
+
+                    <button class="btn btn-success btn-sm"
+                            onclick="playFolder(false)">
+                        <i class="bi bi-play-fill"></i>
+                        Play All
+                    </button>
+
+                    <button class="btn btn-outline-primary btn-sm"
+                            onclick="playFolder(true)">
+                        <i class="bi bi-shuffle"></i>
+                        Shuffle
+                    </button>
+
+                </div>
+
+            </div>
 
             <p id="songCount" class="text-secondary">
                 Loading library...
