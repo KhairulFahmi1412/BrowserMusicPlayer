@@ -1,19 +1,100 @@
+
 using BrowserMusicPlayer.Services;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authentication.OpenIdConnect;
+using Microsoft.IdentityModel.Protocols.OpenIdConnect;
+
+var envPath = Path.Combine(Directory.GetCurrentDirectory(), ".env");
+
+if (File.Exists(envPath))
+{
+    DotNetEnv.Env.Load(envPath);
+}
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Read music folder based on environment.
+string? musicFolder;
+
+if (builder.Environment.IsDevelopment())
+{
+    // Read directly from appsettings.json, ignoring environment variable overrides.
+    var appSettings = new ConfigurationBuilder()
+        .SetBasePath(builder.Environment.ContentRootPath)
+        .AddJsonFile("appsettings.json", optional: false)
+        .Build();
+
+    musicFolder = appSettings["MusicSettings:MusicFolder"];
+}
+else
+{
+    // Read from environment variable in production.
+    musicFolder = Environment.GetEnvironmentVariable(
+        "MusicSettings__MusicFolder");
+}
+
+if (string.IsNullOrWhiteSpace(musicFolder))
+{
+    throw new InvalidOperationException(
+        "Music folder path is not configured.");
+}
+
+// Override the configuration value used by MusicLibraryService.
+builder.Configuration["MusicSettings:MusicFolder"] = musicFolder;
+
+var clientSecret = builder.Configuration["MUSIC_PLAYER_OIDC_CLIENT_SECRET"];
+
+if (string.IsNullOrWhiteSpace(clientSecret))
+{
+    throw new InvalidOperationException(
+        "Missing MUSIC_PLAYER_OIDC_CLIENT_SECRET environment variable.");
+}
+
+var authority = builder.Environment.IsDevelopment()
+    ? "https://localhost:7227/"
+    : "https://sso.kaifahmi.dev/";
+
 builder.Services.AddSingleton<IMusicLibraryService, MusicLibraryService>();
 
-// Add services to the container.
 builder.Services.AddControllersWithViews();
+
+builder.Services
+    .AddAuthentication(options =>
+    {
+        options.DefaultScheme = CookieAuthenticationDefaults.AuthenticationScheme;
+        options.DefaultChallengeScheme = OpenIdConnectDefaults.AuthenticationScheme;
+    })
+    .AddCookie()
+    .AddOpenIdConnect(options =>
+    {
+        options.SignInScheme = CookieAuthenticationDefaults.AuthenticationScheme;
+
+        options.Authority = authority;
+        options.ClientId = "browser-music-player";
+        options.ClientSecret = clientSecret;
+
+        options.ResponseType = OpenIdConnectResponseType.Code;
+        options.UsePkce = true;
+
+        options.MapInboundClaims = false;
+        options.GetClaimsFromUserInfoEndpoint = false;
+        options.SaveTokens = true;
+
+        options.Scope.Clear();
+        options.Scope.Add("openid");
+        options.Scope.Add("profile");
+        options.Scope.Add("email");
+        options.Scope.Add("roles");
+
+        options.TokenValidationParameters.NameClaimType = "name";
+        options.TokenValidationParameters.RoleClaimType = "role";
+    });
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
@@ -22,10 +103,11 @@ app.UseStaticFiles();
 
 app.UseRouting();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}");
+    pattern: "{controller=Music}/{action=Index}/{id?}");
 
 app.Run();
