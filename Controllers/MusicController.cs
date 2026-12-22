@@ -1,8 +1,10 @@
 ﻿using BrowserMusicPlayer.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BrowserMusicPlayer.Controllers
 {
+    [Authorize]
     public class MusicController : Controller
     {
         private readonly IMusicLibraryService _musicLibrary;
