@@ -6,6 +6,10 @@ let currentIndex = -1;
 let isShuffleEnabled = false;
 let repeatMode = "off"; // off, all, one
 
+let folders = [];
+let selectedFolder = null;
+let activeCollection = [];
+
 const audioPlayer = document.getElementById("audioPlayer");
 const songList = document.getElementById("songList");
 const searchInput = document.getElementById("searchInput");
@@ -24,13 +28,92 @@ async function loadSongs() {
         document.getElementById("songCount").textContent =
             `${songs.length} songs`;
 
-        renderSongs(songs);
+        const folderResponse = await fetch("/Music/GetFolders");
+
+        if (!folderResponse.ok) {
+            throw new Error("Unable to load folders.");
+        }
+
+        folders = await folderResponse.json();
+
+        renderFolders();
+
+        selectAllSongs();
     }
     catch (error) {
         console.error(error);
         document.getElementById("songCount").textContent =
             "Failed to load music library.";
     }
+}
+
+function renderFolders() {
+
+    const folderList = document.getElementById("folderList");
+
+    folderList.innerHTML = "";
+
+    folders.forEach(folder => {
+
+        const button = document.createElement("button");
+
+        button.className = "list-group-item list-group-item-action";
+
+        button.innerHTML = `
+            <i class="bi bi-folder me-2"></i>
+            ${escapeHtml(folder)}
+        `;
+
+        button.addEventListener("click", () => {
+            selectFolder(folder);
+        });
+
+        folderList.appendChild(button);
+    });
+}
+
+function selectAllSongs() {
+
+    selectedFolder = null;
+
+    document.getElementById("pageTitle").textContent = "All Songs";
+
+    document.getElementById("allSongsButton").classList.add("active");
+
+    renderSongs(songs);
+    updateSongCount(songs);
+
+    searchInput.value = "";
+}
+
+function selectFolder(folder) {
+
+    selectedFolder = folder;
+
+    document.getElementById("pageTitle").textContent = folder;
+
+    document.getElementById("allSongsButton").classList.remove("active");
+
+    const filteredSongs = songs.filter(
+        song => song.folder === folder
+    );
+
+    renderSongs(filteredSongs);
+    updateSongCount(filteredSongs);
+
+    searchInput.value = "";
+}
+
+function updateSongCount(songArray) {
+
+    document.getElementById("songCount").textContent =
+        `${songArray.length} songs`;
+}
+
+function escapeHtml(value) {
+    const element = document.createElement("span");
+    element.textContent = value;
+    return element.innerHTML;
 }
 
 // Display songs
@@ -85,12 +168,16 @@ function shuffleArray(array) {
 // Start playing a song
 function playSong(song) {
 
-    // Create a new queue when manually selecting a song
-    playbackQueue = songs;
+    const sourceSongs = selectedFolder !== null
+        ? songs.filter(s => s.folder === selectedFolder)
+        : songs;
 
-    // Shuffle queue if shuffle is enabled
+    // Remember the collection used for playback
+    activeCollection = [...sourceSongs];
+
     if (isShuffleEnabled) {
-        const remainingSongs = songs.filter(
+
+        const remainingSongs = sourceSongs.filter(
             s => s.id !== song.id
         );
 
@@ -98,16 +185,19 @@ function playSong(song) {
             song,
             ...shuffleArray(remainingSongs)
         ];
+
     }
     else {
-        const selectedIndex = songs.findIndex(
+
+        const selectedIndex = sourceSongs.findIndex(
             s => s.id === song.id
         );
 
         playbackQueue = [
-            ...songs.slice(selectedIndex),
-            ...songs.slice(0, selectedIndex)
+            ...sourceSongs.slice(selectedIndex),
+            ...sourceSongs.slice(0, selectedIndex)
         ];
+
     }
 
     currentIndex = 0;
@@ -183,36 +273,43 @@ function toggleShuffle() {
 
     isShuffleEnabled = !isShuffleEnabled;
 
-    if (playbackQueue.length > 0 && currentIndex >= 0) {
+    const currentSong = playbackQueue[currentIndex];
 
-        const currentSong = playbackQueue[currentIndex];
+    if (currentSong && activeCollection.length > 0) {
 
-        const remainingSongs = playbackQueue.filter(
+        // Get all songs except the currently playing song
+        const remainingSongs = activeCollection.filter(
             s => s.id !== currentSong.id
         );
 
         if (isShuffleEnabled) {
+
+            // Keep current song first, shuffle the remaining songs
             playbackQueue = [
                 currentSong,
                 ...shuffleArray(remainingSongs)
             ];
+
         }
         else {
-            const originalIndex = songs.findIndex(
+
+            // Restore original order within the active collection
+            const selectedIndex = activeCollection.findIndex(
                 s => s.id === currentSong.id
             );
 
             playbackQueue = [
-                ...songs.slice(originalIndex),
-                ...songs.slice(0, originalIndex)
+                ...activeCollection.slice(selectedIndex),
+                ...activeCollection.slice(0, selectedIndex)
             ];
+
         }
 
         currentIndex = 0;
     }
 
     document.getElementById("playbackStatus").textContent =
-        `Shuffle: ${isShuffleEnabled ? "On" : "Off"} | Repeat: ${repeatMode.toUpperCase()}`;
+        `Shuffle: ${isShuffleEnabled ? "On" : "Off"} | Repeat: ${repeatMode}`;
 
     renderQueue();
 }
@@ -302,12 +399,21 @@ searchInput.addEventListener("input", function () {
 
     const keyword = this.value.toLowerCase();
 
-    const filteredSongs = songs.filter(song =>
+    let filteredSongs = songs;
+
+    if (selectedFolder !== null) {
+        filteredSongs = filteredSongs.filter(
+            song => song.folder === selectedFolder
+        );
+    }
+
+    filteredSongs = filteredSongs.filter(song =>
         song.title.toLowerCase().includes(keyword) ||
         song.folder.toLowerCase().includes(keyword)
     );
 
     renderSongs(filteredSongs);
+    updateSongCount(filteredSongs);
 });
 
 // Initialize

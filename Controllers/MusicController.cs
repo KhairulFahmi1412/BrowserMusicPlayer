@@ -71,5 +71,18 @@ namespace BrowserMusicPlayer.Controllers
 
             return Json(songs);
         }
+
+        [HttpGet]
+        public IActionResult GetFolders()
+        {
+            var folders = _musicLibrary.GetAllSongs()
+                .Select(s => s.Folder)
+                .Where(f => !string.IsNullOrEmpty(f))
+                .Distinct()
+                .OrderBy(f => f)
+                .ToList();
+
+            return Json(folders);
+        }
     }
 }

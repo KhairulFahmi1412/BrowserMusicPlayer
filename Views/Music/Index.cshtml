@@ -3,53 +3,99 @@
 }
 
 <div class="container-fluid">
-    <h2>My Music</h2>
-    <p id="songCount" class="text-secondary">Loading library...</p>
+    <div class="row">
 
-    <div class="mb-3">
-        <input type="text"
-               id="searchInput"
-               class="form-control"
-               placeholder="Search songs..." />
-    </div>
+        <!-- Sidebar -->
+        <div class="col-md-2 border-end min-vh-100 py-3">
 
-    <div class="table-responsive">
-        <table class="table table-hover align-middle">
-            <thead>
-                <tr>
-                    <th></th>
-                    <th>Title</th>
-                    <th>Folder</th>
-                    <th>Format</th>
-                </tr>
-            </thead>
-            <tbody id="songList"></tbody>
-        </table>
+            <h4 class="mb-4">
+                <i class="bi bi-music-note-beamed"></i>
+                My Music
+            </h4>
+
+            <div class="list-group">
+
+                <button class="list-group-item list-group-item-action active"
+                        id="allSongsButton"
+                        onclick="selectAllSongs()">
+                    <i class="bi bi-music-note-list me-2"></i>
+                    All Songs
+                </button>
+
+            </div>
+
+            <hr />
+
+            <h6 class="text-secondary">Folders</h6>
+
+            <div id="folderList" class="list-group">
+                Loading folders...
+            </div>
+
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-md-10 py-3">
+
+            <h3 id="pageTitle">All Songs</h3>
+
+            <p id="songCount" class="text-secondary">
+                Loading library...
+            </p>
+
+            <div class="input-group mb-3">
+                <span class="input-group-text">
+                    <i class="bi bi-search"></i>
+                </span>
+
+                <input type="text"
+                       id="searchInput"
+                       class="form-control"
+                       placeholder="Search songs..." />
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>Title</th>
+                            <th>Folder</th>
+                            <th>Format</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="songList"></tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
     </div>
 </div>
 
-
+<!-- Playback Bar -->
 <div class="fixed-bottom bg-dark text-white p-3">
+
     <div class="container-fluid">
 
         <div class="row align-items-center">
 
-            <!-- Current Song -->
             <div class="col-md-3">
                 <div id="currentSong" class="fw-bold">
                     Nothing playing
                 </div>
 
-                <small id="currentFolder"
-                       class="text-secondary">
-                </small>
+                <small id="currentFolder" class="text-secondary"></small>
             </div>
 
-            <!-- Playback Controls -->
             <div class="col-md-6 text-center">
 
-                <div class="d-flex justify-content-center
-                            align-items-center gap-3 mb-2">
+                <div class="d-flex justify-content-center align-items-center gap-3 mb-2">
 
                     <button class="btn btn-sm btn-outline-light"
                             onclick="toggleShuffle()">
@@ -80,24 +126,23 @@
 
                 </div>
 
-                <audio id="audioPlayer"
-                       controls
-                       class="w-100">
-                </audio>
+                <audio id="audioPlayer" controls class="w-100"></audio>
 
             </div>
 
             <div class="col-md-3 text-end">
-                <span id="playbackStatus"
-                      class="text-secondary small">
-                    Repeat: Off
+                <span id="playbackStatus" class="text-secondary small">
+                    Shuffle: Off | Repeat: Off
                 </span>
             </div>
 
         </div>
 
     </div>
+
 </div>
+
+<!-- Queue Panel -->
 <div class="offcanvas offcanvas-end"
      tabindex="-1"
      id="queuePanel">
@@ -118,8 +163,7 @@
 
         <h6>Now Playing</h6>
 
-        <div id="queueCurrent"
-             class="alert alert-primary">
+        <div id="queueCurrent" class="alert alert-primary">
             Nothing playing
         </div>
 
@@ -130,6 +174,7 @@
         <div id="queueList"></div>
 
     </div>
+
 </div>
 
 @section Scripts {
