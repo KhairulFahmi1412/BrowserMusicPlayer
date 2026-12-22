@@ -28,18 +28,70 @@
     </div>
 </div>
 
+
 <div class="fixed-bottom bg-dark text-white p-3">
-    <div class="d-flex align-items-center gap-3">
-        <div class="flex-grow-1">
-            <div id="currentSong">Nothing playing</div>
-            <small id="currentFolder" class="text-secondary"></small>
+    <div class="container-fluid">
+
+        <div class="row align-items-center">
+
+            <!-- Current Song -->
+            <div class="col-md-3">
+                <div id="currentSong" class="fw-bold">
+                    Nothing playing
+                </div>
+
+                <small id="currentFolder"
+                       class="text-secondary">
+                </small>
+            </div>
+
+            <!-- Playback Controls -->
+            <div class="col-md-6 text-center">
+
+                <div class="d-flex justify-content-center
+                            align-items-center gap-3 mb-2">
+
+                    <button class="btn btn-sm btn-outline-light"
+                            onclick="toggleShuffle()">
+                        <i class="bi bi-shuffle"></i>
+                    </button>
+
+                    <button class="btn btn-sm btn-outline-light"
+                            onclick="playPrevious()">
+                        <i class="bi bi-skip-backward-fill"></i>
+                    </button>
+
+                    <button class="btn btn-sm btn-outline-light"
+                            onclick="playNext()">
+                        <i class="bi bi-skip-forward-fill"></i>
+                    </button>
+
+                    <button class="btn btn-sm btn-outline-light"
+                            onclick="toggleRepeat()">
+                        <i class="bi bi-repeat"></i>
+                    </button>
+
+                </div>
+
+                <audio id="audioPlayer"
+                       controls
+                       class="w-100">
+                </audio>
+
+            </div>
+
+            <div class="col-md-3 text-end">
+                <span id="playbackStatus"
+                      class="text-secondary small">
+                    Repeat: Off
+                </span>
+            </div>
+
         </div>
 
-        <audio id="audioPlayer" controls
-               style="max-width: 500px; width: 100%;">
-        </audio>
     </div>
 </div>
+
 
 @section Scripts {
     <script src="~/js/music-player.js"></script>
