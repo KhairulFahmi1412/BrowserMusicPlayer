@@ -1,0 +1,32 @@
+﻿
+services:
+  music-player:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    image: browser-music-player:latest
+    container_name: browser-music-player
+
+    restart: unless-stopped
+
+    env_file:
+      - .env
+
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_HTTP_PORTS: 8080
+
+    volumes:
+      - "${HOST_MUSIC_FOLDER}:/music:ro"
+
+    ports:
+      - "127.0.0.1:8085:8080"
+
+    networks:
+      - cloudflare-network
+
+networks:
+  cloudflare-network:
+    external: true
+    name: cloudflare-network
