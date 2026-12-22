@@ -1,4 +1,8 @@
+using BrowserMusicPlayer.Services;
+
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddSingleton<IMusicLibraryService, MusicLibraryService>();
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
