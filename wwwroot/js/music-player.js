@@ -25,6 +25,12 @@ async function loadSongs() {
 
         songs = await response.json();
 
+        songs.sort((a, b) =>
+            a.title.localeCompare(b.title, undefined, {
+                sensitivity: "base"
+            })
+        );
+
         document.getElementById("songCount").textContent =
             `${songs.length} songs`;
 
@@ -80,10 +86,10 @@ function selectAllSongs() {
 
     document.getElementById("allSongsButton").classList.add("active");
 
+    searchInput.value = "";
+
     renderSongs(songs);
     updateSongCount(songs);
-
-    searchInput.value = "";
 }
 
 function selectFolder(folder) {
