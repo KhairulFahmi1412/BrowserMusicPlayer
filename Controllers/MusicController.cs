@@ -56,5 +56,20 @@ namespace BrowserMusicPlayer.Controllers
                 _ => "application/octet-stream"
             };
         }
+
+        [HttpGet]
+        public IActionResult GetSongs()
+        {
+            var songs = _musicLibrary.GetAllSongs()
+                .Select(song => new
+                {
+                    song.Id,
+                    song.Title,
+                    song.Folder,
+                    song.Extension
+                });
+
+            return Json(songs);
+        }
     }
 }

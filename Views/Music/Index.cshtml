@@ -1,28 +1,46 @@
-﻿@model IReadOnlyList<BrowserMusicPlayer.Models.Song>
+﻿@{
+    ViewData["Title"] = "Music Player";
+}
 
-<h2>Music Library</h2>
+<div class="container-fluid">
+    <h2>My Music</h2>
+    <p id="songCount" class="text-secondary">Loading library...</p>
 
-<p>Total Songs: @Model.Count</p>
+    <div class="mb-3">
+        <input type="text"
+               id="searchInput"
+               class="form-control"
+               placeholder="Search songs..." />
+    </div>
 
-<table class="table">
-    <thead>
-        <tr>
-            <th>Title</th>
-            <th>Folder</th>
-            <th>Extension</th>
-            <th>ID</th>
-        </tr>
-    </thead>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th></th>
+                    <th>Title</th>
+                    <th>Folder</th>
+                    <th>Format</th>
+                </tr>
+            </thead>
+            <tbody id="songList"></tbody>
+        </table>
+    </div>
+</div>
 
-    <tbody>
-        @foreach (var song in Model)
-        {
-            <tr>
-                <td>@song.Title</td>
-                <td>@song.Folder</td>
-                <td>@song.Extension</td>
-                <td>@song.Id</td>
-            </tr>
-        }
-    </tbody>
-</table>
+<div class="fixed-bottom bg-dark text-white p-3">
+    <div class="d-flex align-items-center gap-3">
+        <div class="flex-grow-1">
+            <div id="currentSong">Nothing playing</div>
+            <small id="currentFolder" class="text-secondary"></small>
+        </div>
+
+        <audio id="audioPlayer" controls
+               style="max-width: 500px; width: 100%;">
+        </audio>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/music-player.js"></script>
+}
