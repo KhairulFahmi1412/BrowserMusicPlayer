@@ -142,30 +142,42 @@ function escapeHtml(value) {
 
 // Display songs
 function renderSongs(songArray) {
+
     songList.innerHTML = "";
 
     songArray.forEach(song => {
+
         const row = document.createElement("tr");
+
+        // Play button
+        const playCell = document.createElement("td");
 
         const playButton = document.createElement("button");
         playButton.className = "btn btn-sm btn-outline-primary";
-        playButton.textContent = "▶";
-        playButton.addEventListener("click", () => playSong(song));
+        playButton.innerHTML = '<i class="bi bi-play-fill"></i>';
 
-        const buttonCell = document.createElement("td");
-        buttonCell.appendChild(playButton);
+        playButton.addEventListener("click", () => {
+            playSong(song);
+        });
 
+        playCell.appendChild(playButton);
+
+        // Song title
         const titleCell = document.createElement("td");
         titleCell.textContent = song.title;
 
+        // Folder
         const folderCell = document.createElement("td");
         folderCell.textContent = song.folder || "Root";
 
-        const extensionCell = document.createElement("td");
-        extensionCell.textContent = song.extension;
+        // Format
+        const formatCell = document.createElement("td");
+        formatCell.textContent = song.extension;
+
+        // Favorite button
+        const favoriteCell = document.createElement("td");
 
         const favoriteButton = document.createElement("button");
-
         favoriteButton.className = "btn btn-sm btn-link text-warning";
 
         favoriteButton.innerHTML = isFavorite(song.id)
@@ -176,18 +188,14 @@ function renderSongs(songArray) {
             toggleFavorite(song.id);
         });
 
-        const favoriteCell = document.createElement("td");
-
         favoriteCell.appendChild(favoriteButton);
 
+        // Append cells in exactly the same order as the header
+        row.appendChild(playCell);
+        row.appendChild(titleCell);
+        row.appendChild(folderCell);
+        row.appendChild(formatCell);
         row.appendChild(favoriteCell);
-
-        row.append(
-            buttonCell,
-            titleCell,
-            folderCell,
-            extensionCell
-        );
 
         songList.appendChild(row);
     });
