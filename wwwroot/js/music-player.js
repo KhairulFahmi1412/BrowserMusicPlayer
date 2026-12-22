@@ -10,6 +10,12 @@ let folders = [];
 let selectedFolder = null;
 let activeCollection = [];
 
+let isFavoritesView = false;
+
+let favoriteSongIds = JSON.parse(
+    localStorage.getItem("favoriteSongIds") || "[]"
+);
+
 const audioPlayer = document.getElementById("audioPlayer");
 const songList = document.getElementById("songList");
 const searchInput = document.getElementById("searchInput");
@@ -88,6 +94,10 @@ function selectAllSongs() {
 
     document.getElementById("folderActions").classList.add("d-none");
 
+    document.getElementById("favoritesButton").classList.remove("active");
+
+    isFavoritesView = false;
+
     searchInput.value = "";
 
     renderSongs(songs);
@@ -103,6 +113,10 @@ function selectFolder(folder) {
     document.getElementById("allSongsButton").classList.remove("active");
 
     document.getElementById("folderActions").classList.remove("d-none");
+
+    document.getElementById("favoritesButton").classList.remove("active");
+
+    isFavoritesView = false;
 
     const filteredSongs = songs.filter(
         song => song.folder === folder
@@ -150,6 +164,24 @@ function renderSongs(songArray) {
         const extensionCell = document.createElement("td");
         extensionCell.textContent = song.extension;
 
+        const favoriteButton = document.createElement("button");
+
+        favoriteButton.className = "btn btn-sm btn-link text-warning";
+
+        favoriteButton.innerHTML = isFavorite(song.id)
+            ? '<i class="bi bi-star-fill"></i>'
+            : '<i class="bi bi-star"></i>';
+
+        favoriteButton.addEventListener("click", () => {
+            toggleFavorite(song.id);
+        });
+
+        const favoriteCell = document.createElement("td");
+
+        favoriteCell.appendChild(favoriteButton);
+
+        row.appendChild(favoriteCell);
+
         row.append(
             buttonCell,
             titleCell,
@@ -178,11 +210,28 @@ function shuffleArray(array) {
 // Start playing a song
 function playSong(song) {
 
-    const sourceSongs = selectedFolder !== null
-        ? songs.filter(s => s.folder === selectedFolder)
-        : songs;
+    let sourceSongs;
 
-    // Remember the collection used for playback
+    if (isFavoritesView) {
+
+        sourceSongs = songs.filter(
+            s => isFavorite(s.id)
+        );
+
+    }
+    else if (selectedFolder !== null) {
+
+        sourceSongs = songs.filter(
+            s => s.folder === selectedFolder
+        );
+
+    }
+    else {
+
+        sourceSongs = songs;
+
+    }
+
     activeCollection = [...sourceSongs];
 
     if (isShuffleEnabled) {
@@ -428,6 +477,86 @@ function playFolder(shuffle) {
 
     document.getElementById("playbackStatus").textContent =
         `Shuffle: ${isShuffleEnabled ? "On" : "Off"} | Repeat: ${repeatMode}`;
+}
+
+function toggleFavorite(songId) {
+
+    if (favoriteSongIds.includes(songId)) {
+
+        favoriteSongIds = favoriteSongIds.filter(
+            id => id !== songId
+        );
+
+    }
+    else {
+
+        favoriteSongIds.push(songId);
+
+    }
+
+    localStorage.setItem(
+        "favoriteSongIds",
+        JSON.stringify(favoriteSongIds)
+    );
+
+    // Refresh the current song listing
+    refreshCurrentView();
+}
+
+function refreshCurrentView() {
+
+    let displayedSongs;
+
+    if (isFavoritesView) {
+
+        displayedSongs = songs.filter(
+            song => isFavorite(song.id)
+        );
+
+    }
+    else if (selectedFolder !== null) {
+
+        displayedSongs = songs.filter(
+            song => song.folder === selectedFolder
+        );
+
+    }
+    else {
+
+        displayedSongs = songs;
+
+    }
+
+    renderSongs(displayedSongs);
+    updateSongCount(displayedSongs);
+}
+
+function isFavorite(songId) {
+    return favoriteSongIds.includes(songId);
+}
+
+function selectFavorites() {
+
+    selectedFolder = null;
+
+    document.getElementById("pageTitle").textContent = "Favorites";
+
+    document.getElementById("allSongsButton").classList.remove("active");
+
+    document.getElementById("favoritesButton").classList.add("active");
+
+    document.getElementById("folderActions").classList.add("d-none");
+
+    isFavoritesView = true;
+
+    searchInput.value = "";
+
+    const favoriteSongs = songs.filter(
+        song => isFavorite(song.id)
+    );
+
+    renderSongs(favoriteSongs);
+    updateSongCount(favoriteSongs);
 }
 
 // Automatically advance when song ends
