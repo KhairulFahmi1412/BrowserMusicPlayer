@@ -1,0 +1,28 @@
+﻿@model IReadOnlyList<BrowserMusicPlayer.Models.Song>
+
+<h2>Music Library</h2>
+
+<p>Total Songs: @Model.Count</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Folder</th>
+            <th>Extension</th>
+            <th>ID</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var song in Model)
+        {
+            <tr>
+                <td>@song.Title</td>
+                <td>@song.Folder</td>
+                <td>@song.Extension</td>
+                <td>@song.Id</td>
+            </tr>
+        }
+    </tbody>
+</table>
