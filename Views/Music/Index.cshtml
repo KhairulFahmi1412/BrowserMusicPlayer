@@ -71,6 +71,13 @@
                         <i class="bi bi-repeat"></i>
                     </button>
 
+                    <button class="btn btn-sm btn-outline-light"
+                            data-bs-toggle="offcanvas"
+                            data-bs-target="#queuePanel">
+                        <i class="bi bi-music-note-list"></i>
+                        Queue
+                    </button>
+
                 </div>
 
                 <audio id="audioPlayer"
@@ -91,7 +98,39 @@
 
     </div>
 </div>
+<div class="offcanvas offcanvas-end"
+     tabindex="-1"
+     id="queuePanel">
 
+    <div class="offcanvas-header">
+        <h5 class="offcanvas-title">
+            <i class="bi bi-music-note-list"></i>
+            Playback Queue
+        </h5>
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="offcanvas">
+        </button>
+    </div>
+
+    <div class="offcanvas-body">
+
+        <h6>Now Playing</h6>
+
+        <div id="queueCurrent"
+             class="alert alert-primary">
+            Nothing playing
+        </div>
+
+        <hr />
+
+        <h6>Up Next</h6>
+
+        <div id="queueList"></div>
+
+    </div>
+</div>
 
 @section Scripts {
     <script src="~/js/music-player.js"></script>

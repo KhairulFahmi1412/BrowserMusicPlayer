@@ -135,6 +135,8 @@ function playCurrentSong() {
 
     document.getElementById("currentFolder").textContent =
         song.folder || "Root";
+
+    renderQueue();
 }
 
 // Next song
@@ -150,6 +152,8 @@ function playNext() {
         currentIndex = 0;
         playCurrentSong();
     }
+
+    renderQueue();
 }
 
 // Previous song
@@ -170,6 +174,8 @@ function playPrevious() {
         currentIndex = playbackQueue.length - 1;
         playCurrentSong();
     }
+
+    renderQueue();
 }
 
 // Toggle shuffle
@@ -207,6 +213,8 @@ function toggleShuffle() {
 
     document.getElementById("playbackStatus").textContent =
         `Shuffle: ${isShuffleEnabled ? "On" : "Off"} | Repeat: ${repeatMode.toUpperCase()}`;
+
+    renderQueue();
 }
 
 // Toggle repeat
@@ -224,6 +232,57 @@ function toggleRepeat() {
 
     document.getElementById("playbackStatus").textContent =
         `Shuffle: ${isShuffleEnabled ? "On" : "Off"} | Repeat: ${repeatMode.toUpperCase()}`;
+}
+
+function renderQueue() {
+
+    const queueList = document.getElementById("queueList");
+    const queueCurrent = document.getElementById("queueCurrent");
+
+    queueList.innerHTML = "";
+
+    if (currentIndex === -1 || playbackQueue.length === 0) {
+        queueCurrent.textContent = "Nothing playing";
+        queueList.textContent = "Queue is empty";
+        return;
+    }
+
+    const currentSong = playbackQueue[currentIndex];
+
+    queueCurrent.textContent = currentSong.title;
+
+    for (let i = currentIndex + 1; i < playbackQueue.length; i++) {
+
+        const song = playbackQueue[i];
+
+        const button = document.createElement("button");
+
+        button.className =
+            "list-group-item list-group-item-action";
+
+        button.textContent =
+            `${song.title} - ${song.folder || "Root"}`;
+
+        button.addEventListener("click", () => {
+
+            currentIndex = i;
+
+            playCurrentSong();
+
+            renderQueue();
+        });
+
+        const item = document.createElement("div");
+        item.className = "list-group";
+
+        item.appendChild(button);
+
+        queueList.appendChild(item);
+    }
+
+    if (currentIndex === playbackQueue.length - 1) {
+        queueList.textContent = "No upcoming songs";
+    }
 }
 
 // Automatically advance when song ends
