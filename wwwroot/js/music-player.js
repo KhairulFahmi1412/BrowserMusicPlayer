@@ -104,7 +104,7 @@ function renderFolders() {
 
         const button = document.createElement("button");
 
-        button.className = "list-group-item list-group-item-action";
+        button.className = "list-group-item list-group-item-action bg-dark text-light";
 
         button.innerHTML = `
             <i class="bi bi-folder me-2"></i>
@@ -183,6 +183,8 @@ function renderSongs(songArray) {
     songArray.forEach(song => {
 
         const row = document.createElement("tr");
+        row.className = "border-bottom border-secondary border-opacity-25";
+        row.style.cursor = "pointer";
 
         // Make entire row clickable
         row.style.cursor = "pointer";
@@ -207,15 +209,25 @@ function renderSongs(songArray) {
 
         // Song title
         const titleCell = document.createElement("td");
-        titleCell.textContent = song.title;
+        titleCell.innerHTML = `
+            <span class="fw-semibold">${escapeHtml(song.title)}</span>
+        `;
 
         // Folder
         const folderCell = document.createElement("td");
-        folderCell.textContent = song.folder || "Root";
+                folderCell.innerHTML = `
+            <span class="text-secondary small">
+                ${escapeHtml(song.folder || "Root")}
+            </span>
+        `;
 
         // Format
         const formatCell = document.createElement("td");
-        formatCell.textContent = song.extension;
+                formatCell.innerHTML = `
+            <span class="badge text-bg-secondary">
+                ${escapeHtml(song.extension)}
+            </span>
+        `;
 
         // Favorite button
         const favoriteCell = document.createElement("td");
