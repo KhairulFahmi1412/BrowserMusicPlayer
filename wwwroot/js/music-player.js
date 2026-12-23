@@ -20,8 +20,18 @@ const audioPlayer = document.getElementById("audioPlayer");
 const songList = document.getElementById("songList");
 const searchInput = document.getElementById("searchInput");
 
-//const volumeSlider = document.getElementById("volumeSlider");
-//const volumeValue = document.getElementById("volumeValue");
+const volumeSlider = document.getElementById("volumeSlider");
+const volumeValue = document.getElementById("volumeValue");
+// Volume control
+volumeSlider.addEventListener("input", function () {
+
+    const volume = this.value / 100;
+
+    audioPlayer.volume = volume;
+
+    volumeValue.textContent = `${this.value}%`;
+
+});
 
 // Media Session API
 if ("mediaSession" in navigator) {
@@ -44,16 +54,7 @@ if ("mediaSession" in navigator) {
 
 }
 
-// Volume control
-//volumeSlider.addEventListener("input", function () {
 
-//    const volume = this.value / 100;
-
-//    audioPlayer.volume = volume;
-
-//    volumeValue.textContent = `${this.value}%`;
-
-//});
 
 // Load music library
 async function loadSongs() {
