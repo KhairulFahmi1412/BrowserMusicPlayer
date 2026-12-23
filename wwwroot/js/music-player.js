@@ -23,6 +23,27 @@ const searchInput = document.getElementById("searchInput");
 const volumeSlider = document.getElementById("volumeSlider");
 const volumeValue = document.getElementById("volumeValue");
 
+// Media Session API
+if ("mediaSession" in navigator) {
+
+    navigator.mediaSession.setActionHandler("play", () => {
+        audioPlayer.play();
+    });
+
+    navigator.mediaSession.setActionHandler("pause", () => {
+        audioPlayer.pause();
+    });
+
+    navigator.mediaSession.setActionHandler("previoustrack", () => {
+        playPrevious();
+    });
+
+    navigator.mediaSession.setActionHandler("nexttrack", () => {
+        playNext();
+    });
+
+}
+
 // Volume control
 volumeSlider.addEventListener("input", function () {
 
@@ -295,6 +316,17 @@ function playCurrentSong() {
     }
 
     const song = playbackQueue[currentIndex];
+
+    // Update lock-screen media information
+    if ("mediaSession" in navigator) {
+
+        navigator.mediaSession.metadata = new MediaMetadata({
+            title: song.title,
+            artist: "Unknown artist",
+            album: song.folder || "My Music"
+        });
+
+    }
 
     audioPlayer.src =
         `/Music/Stream?id=${encodeURIComponent(song.id)}`;
@@ -591,6 +623,22 @@ audioPlayer.addEventListener("ended", function () {
     }
 
     playNext();
+});
+
+audioPlayer.addEventListener("play", () => {
+
+    if ("mediaSession" in navigator) {
+        navigator.mediaSession.playbackState = "playing";
+    }
+
+});
+
+audioPlayer.addEventListener("pause", () => {
+
+    if ("mediaSession" in navigator) {
+        navigator.mediaSession.playbackState = "paused";
+    }
+
 });
 
 // Search songs
