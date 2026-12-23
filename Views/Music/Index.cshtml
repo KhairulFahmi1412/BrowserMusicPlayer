@@ -6,26 +6,26 @@
     <div class="row">
 
         <!-- Sidebar -->
-        <div class="col-md-2 border-end min-vh-100 py-3">
+        <div class="col-md-2 border-end border-secondary min-vh-100 py-3 bg-body-tertiary">
 
-            <h4 class="mb-4">
-                <i class="bi bi-music-note-beamed"></i>
-                My Music
-            </h4>
+            <h5 class="fw-bold mb-4">
+                <i class="bi bi-music-note-list me-2"></i>
+                My Library
+            </h5>
 
-            <div class="list-group">
+            <div class="list-group list-group-flush">
 
                 <button class="list-group-item list-group-item-action active"
                         id="allSongsButton"
                         onclick="selectAllSongs()">
-                    <i class="bi bi-music-note-list me-2"></i>
+                    <i class="bi bi-music-note me-2"></i>
                     All Songs
                 </button>
 
                 <button class="list-group-item list-group-item-action"
                         id="favoritesButton"
                         onclick="selectFavorites()">
-                    <i class="bi bi-star-fill me-2"></i>
+                    <i class="bi bi-heart me-2"></i>
                     Favorites
                 </button>
 
@@ -33,20 +33,25 @@
 
             <hr />
 
-            <h6 class="text-secondary">Folders</h6>
+            <h6 class="text-uppercase text-secondary fw-bold small mb-3">
+                <i class="bi bi-folder me-2"></i>
+                Folders
+            </h6>
 
-            <div id="folderList" class="list-group">
-                Loading folders...
+            <div id="folderList" class="list-group list-group-flush small">
+                <div class="list-group-item text-secondary">
+                    Loading folders...
+                </div>
             </div>
 
         </div>
 
         <!-- Main Content -->
-        <div class="col-md-10 py-3">
+        <div class="col-md-10 py-4 px-4">
 
             <div class="d-flex justify-content-between align-items-center mb-2">
 
-                <h3 id="pageTitle" class="mb-0">All Songs</h3>
+                <h3 id="pageTitle" class="mb-0 fw-bold">All Songs</h3>
 
                 <div id="folderActions" class="d-none gap-2">
 
