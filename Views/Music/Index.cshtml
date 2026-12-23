@@ -158,10 +158,33 @@
 
             </div>
 
-            <div class="col-md-3 text-end">
-                <span id="playbackStatus" class="text-secondary small">
-                    Shuffle: Off | Repeat: Off
-                </span>
+            <div class="col-md-3">
+
+                <div class="d-flex justify-content-end align-items-center gap-2">
+
+                    <i class="bi bi-volume-up"></i>
+
+                    <input type="range"
+                           id="volumeSlider"
+                           class="form-range mb-0"
+                           min="0"
+                           max="100"
+                           value="100"
+                           style="width: 120px;" />
+
+                    <span id="volumeValue" class="small"
+                          style="min-width: 40px;">
+                        100%
+                    </span>
+
+                </div>
+
+                <div class="text-end mt-2">
+                    <span id="playbackStatus" class="text-secondary small">
+                        Shuffle: Off | Repeat: Off
+                    </span>
+                </div>
+
             </div>
 
         </div>
