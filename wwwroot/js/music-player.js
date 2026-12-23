@@ -340,6 +340,8 @@ function playCurrentSong() {
 
     const song = playbackQueue[currentIndex];
 
+    document.title = `${song.title} - KaiTo's Music Player`;
+
     // Update lock-screen media information
     if ("mediaSession" in navigator) {
 
