@@ -184,6 +184,13 @@ function renderSongs(songArray) {
 
         const row = document.createElement("tr");
 
+        // Make entire row clickable
+        row.style.cursor = "pointer";
+
+        row.addEventListener("click", () => {
+            playSong(song);
+        });
+
         // Play button
         const playCell = document.createElement("td");
 
@@ -191,7 +198,8 @@ function renderSongs(songArray) {
         playButton.className = "btn btn-sm btn-outline-primary";
         playButton.innerHTML = '<i class="bi bi-play-fill"></i>';
 
-        playButton.addEventListener("click", () => {
+        playButton.addEventListener("click", (event) => {
+            event.stopPropagation();
             playSong(song);
         });
 
@@ -219,13 +227,14 @@ function renderSongs(songArray) {
             ? '<i class="bi bi-star-fill"></i>'
             : '<i class="bi bi-star"></i>';
 
-        favoriteButton.addEventListener("click", () => {
+        favoriteButton.addEventListener("click", (event) => {
+            event.stopPropagation();
             toggleFavorite(song.id);
         });
 
         favoriteCell.appendChild(favoriteButton);
 
-        // Append cells in exactly the same order as the header
+        // Append cells
         row.appendChild(playCell);
         row.appendChild(titleCell);
         row.appendChild(folderCell);
@@ -235,6 +244,7 @@ function renderSongs(songArray) {
         songList.appendChild(row);
     });
 }
+
 
 // Shuffle array using Fisher-Yates algorithm
 function shuffleArray(array) {
