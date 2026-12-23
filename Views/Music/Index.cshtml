@@ -105,84 +105,110 @@
 
     </div>
 </div>
-
 <!-- Playback Bar -->
-<div class="fixed-bottom bg-dark text-white p-3">
+<div class="fixed-bottom bg-dark text-white">
 
-    <div class="container-fluid">
+    <!-- Toggle Header -->
+    <div class="container-fluid d-flex justify-content-between align-items-center py-2">
 
-        <div class="row align-items-center">
+        <div>
+            <span class="fw-bold">Now Playing:</span>
+            <span id="currentSong">Nothing playing</span>
+        </div>
 
-            <div class="col-md-3">
-                <div id="currentSong" class="fw-bold">
-                    Nothing playing
+        <button class="btn btn-sm btn-outline-light"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#playbackPanel"
+                aria-expanded="true"
+                aria-controls="playbackPanel">
+
+            <i class="bi bi-chevron-down"></i>
+            <span class="ms-1">Toggle Player</span>
+
+        </button>
+
+    </div>
+
+    <!-- Collapsible Playback Controls -->
+    <div class="collapse show" id="playbackPanel">
+
+        <div class="container-fluid p-3">
+
+            <div class="row align-items-center">
+
+                <div class="col-md-3">
+                    @* <div class="fw-bold">
+                        <span id="currentSong"></span>
+                    </div> *@
+
+                    <small id="currentFolder" class="text-secondary"></small>
                 </div>
 
-                <small id="currentFolder" class="text-secondary"></small>
-            </div>
+                <div class="col-md-6 text-center">
 
-            <div class="col-md-6 text-center">
+                    <div class="d-flex justify-content-center align-items-center gap-3 mb-2">
 
-                <div class="d-flex justify-content-center align-items-center gap-3 mb-2">
+                        <button class="btn btn-sm btn-outline-light"
+                                onclick="toggleShuffle()">
+                            <i class="bi bi-shuffle"></i>
+                        </button>
 
-                    <button class="btn btn-sm btn-outline-light"
-                            onclick="toggleShuffle()">
-                        <i class="bi bi-shuffle"></i>
-                    </button>
+                        <button class="btn btn-sm btn-outline-light"
+                                onclick="playPrevious()">
+                            <i class="bi bi-skip-backward-fill"></i>
+                        </button>
 
-                    <button class="btn btn-sm btn-outline-light"
-                            onclick="playPrevious()">
-                        <i class="bi bi-skip-backward-fill"></i>
-                    </button>
+                        <button class="btn btn-sm btn-outline-light"
+                                onclick="playNext()">
+                            <i class="bi bi-skip-forward-fill"></i>
+                        </button>
 
-                    <button class="btn btn-sm btn-outline-light"
-                            onclick="playNext()">
-                        <i class="bi bi-skip-forward-fill"></i>
-                    </button>
+                        <button class="btn btn-sm btn-outline-light"
+                                onclick="toggleRepeat()">
+                            <i class="bi bi-repeat"></i>
+                        </button>
 
-                    <button class="btn btn-sm btn-outline-light"
-                            onclick="toggleRepeat()">
-                        <i class="bi bi-repeat"></i>
-                    </button>
+                        <button class="btn btn-sm btn-outline-light"
+                                data-bs-toggle="offcanvas"
+                                data-bs-target="#queuePanel">
+                            <i class="bi bi-music-note-list"></i>
+                            Queue
+                        </button>
 
-                    <button class="btn btn-sm btn-outline-light"
-                            data-bs-toggle="offcanvas"
-                            data-bs-target="#queuePanel">
-                        <i class="bi bi-music-note-list"></i>
-                        Queue
-                    </button>
+                    </div>
 
-                </div>
-
-                <audio id="audioPlayer" controls class="w-100"></audio>
-
-            </div>
-
-            <div class="col-md-3">
-
-                <div class="d-flex justify-content-end align-items-center gap-2">
-
-                    <i class="bi bi-volume-up"></i>
-
-                    <input type="range"
-                           id="volumeSlider"
-                           class="form-range mb-0"
-                           min="0"
-                           max="100"
-                           value="100"
-                           style="width: 120px;" />
-
-                    <span id="volumeValue" class="small"
-                          style="min-width: 40px;">
-                        100%
-                    </span>
+                    <audio id="audioPlayer" controls class="w-100"></audio>
 
                 </div>
 
-                <div class="text-end mt-2">
-                    <span id="playbackStatus" class="text-secondary small">
-                        Shuffle: Off | Repeat: Off
-                    </span>
+                <div class="col-md-3">
+
+                    <div class="d-flex justify-content-end align-items-center gap-2">
+
+                        <i class="bi bi-volume-up"></i>
+
+                        <input type="range"
+                               id="volumeSlider"
+                               class="form-range mb-0"
+                               min="0"
+                               max="100"
+                               value="100"
+                               style="width: 120px;" />
+
+                        <span id="volumeValue" class="small"
+                              style="min-width: 40px;">
+                            100%
+                        </span>
+
+                    </div>
+
+                    <div class="text-end mt-2">
+                        <span id="playbackStatus" class="text-secondary small">
+                            Shuffle: Off | Repeat: Off
+                        </span>
+                    </div>
+
                 </div>
 
             </div>
