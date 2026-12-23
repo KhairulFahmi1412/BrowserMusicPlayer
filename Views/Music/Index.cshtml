@@ -240,40 +240,45 @@
 
 </div>
 
+
 <!-- Queue Panel -->
-<div class="offcanvas offcanvas-end"
+<div class="offcanvas offcanvas-end bg-dark text-light"
      tabindex="-1"
      id="queuePanel">
 
-    <div class="offcanvas-header">
-        <h5 class="offcanvas-title">
-            <i class="bi bi-music-note-list"></i>
+    <div class="offcanvas-header border-bottom border-secondary">
+        <h5 class="offcanvas-title fw-bold">
+            <i class="bi bi-music-note-list me-2"></i>
             Playback Queue
         </h5>
 
         <button type="button"
-                class="btn-close"
+                class="btn-close btn-close-white"
                 data-bs-dismiss="offcanvas">
         </button>
     </div>
 
     <div class="offcanvas-body">
 
-        <h6>Now Playing</h6>
+        <h6 class="text-uppercase text-secondary small fw-bold mb-3">
+            Now Playing
+        </h6>
 
-        <div id="queueCurrent" class="alert alert-primary">
+        <div id="queueCurrent"
+             class="bg-body-tertiary rounded p-3 mb-4">
             Nothing playing
         </div>
 
-        <hr />
-
-        <h6>Up Next</h6>
+        <h6 class="text-uppercase text-secondary small fw-bold mb-3">
+            Up Next
+        </h6>
 
         <div id="queueList"></div>
 
     </div>
 
 </div>
+
 
 @section Scripts {
     <script src="~/js/music-player.js"></script>

@@ -491,7 +491,7 @@ function renderQueue() {
         const button = document.createElement("button");
 
         button.className =
-            "list-group-item list-group-item-action";
+            "list-group-item list-group-item-action bg-dark text-light border-secondary";
 
         button.textContent =
             `${song.title} - ${song.folder || "Root"}`;
@@ -506,7 +506,7 @@ function renderQueue() {
         });
 
         const item = document.createElement("div");
-        item.className = "list-group";
+        item.className = "list-group mb-2";
 
         item.appendChild(button);
 
