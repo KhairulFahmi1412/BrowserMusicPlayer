@@ -114,11 +114,17 @@
 <div class="fixed-bottom bg-dark text-white">
 
     <!-- Toggle Header -->
-    <div class="container-fluid d-flex justify-content-between align-items-center py-2">
+    <div class="container-fluid d-flex justify-content-between align-items-center py-3 border-bottom border-secondary">
 
-        <div>
-            <span class="fw-bold">Now Playing:</span>
-            <span id="currentSong">Nothing playing</span>
+        <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-music-note-beamed text-primary fs-4"></i>
+
+            <div>
+                <div class="text-secondary small">NOW PLAYING</div>
+                <div id="currentSong" class="fw-semibold">
+                    Nothing playing
+                </div>
+            </div>
         </div>
 
         <button class="btn btn-sm btn-outline-light"
@@ -152,33 +158,43 @@
 
                 <div class="col-md-6 text-center">
 
-                    <div class="d-flex justify-content-center align-items-center gap-3 mb-2">
+                    <div class="d-flex justify-content-center align-items-center gap-3 mb-3">
 
-                        <button class="btn btn-sm btn-outline-light"
-                                onclick="toggleShuffle()">
+                        <button class="btn btn-outline-light rounded-circle"
+                                onclick="toggleShuffle()"
+                                title="Shuffle">
                             <i class="bi bi-shuffle"></i>
                         </button>
 
-                        <button class="btn btn-sm btn-outline-light"
-                                onclick="playPrevious()">
+                        <button class="btn btn-outline-light rounded-circle"
+                                onclick="playPrevious()"
+                                title="Previous">
                             <i class="bi bi-skip-backward-fill"></i>
                         </button>
 
-                        <button class="btn btn-sm btn-outline-light"
-                                onclick="playNext()">
+                        <button class="btn btn-primary rounded-circle"
+                                onclick="audioPlayer.paused ? audioPlayer.play() : audioPlayer.pause()"
+                                title="Play / Pause">
+                            <i class="bi bi-play-fill"></i>
+                        </button>
+
+                        <button class="btn btn-outline-light rounded-circle"
+                                onclick="playNext()"
+                                title="Next">
                             <i class="bi bi-skip-forward-fill"></i>
                         </button>
 
-                        <button class="btn btn-sm btn-outline-light"
-                                onclick="toggleRepeat()">
+                        <button class="btn btn-outline-light rounded-circle"
+                                onclick="toggleRepeat()"
+                                title="Repeat">
                             <i class="bi bi-repeat"></i>
                         </button>
 
-                        <button class="btn btn-sm btn-outline-light"
+                        <button class="btn btn-outline-light rounded-circle"
                                 data-bs-toggle="offcanvas"
-                                data-bs-target="#queuePanel">
+                                data-bs-target="#queuePanel"
+                                title="Queue">
                             <i class="bi bi-music-note-list"></i>
-                            Queue
                         </button>
 
                     </div>
