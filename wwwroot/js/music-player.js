@@ -610,6 +610,14 @@ function refreshCurrentView() {
 
     }
 
+    // Apply the existing search keyword
+    const keyword = searchInput.value.toLowerCase();
+
+    displayedSongs = displayedSongs.filter(song =>
+        song.title.toLowerCase().includes(keyword) ||
+        song.folder.toLowerCase().includes(keyword)
+    );
+
     renderSongs(displayedSongs);
     updateSongCount(displayedSongs);
 }
@@ -684,9 +692,9 @@ audioPlayer.addEventListener("pause", () => {
 });
 
 // Search songs
-searchInput.addEventListener("input", function () {
+function applySearch() {
 
-    const keyword = this.value.toLowerCase();
+    const keyword = searchInput.value.toLowerCase();
 
     let filteredSongs = songs;
 
@@ -703,7 +711,9 @@ searchInput.addEventListener("input", function () {
 
     renderSongs(filteredSongs);
     updateSongCount(filteredSongs);
-});
+}
+
+searchInput.addEventListener("input", applySearch);
 
 // Initialize
 loadSongs();
