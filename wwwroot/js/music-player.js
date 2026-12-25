@@ -113,6 +113,7 @@ function renderFolders() {
         `;
 
         button.addEventListener("click", () => {
+            setActiveCategory(button);
             selectFolder(folder);
         });
 
@@ -121,6 +122,9 @@ function renderFolders() {
 }
 
 function selectAllSongs() {
+
+
+    setActiveCategory(document.getElementById("allSongsButton"));
 
     selectedFolder = null;
 
@@ -616,6 +620,9 @@ function isFavorite(songId) {
 
 function selectFavorites() {
 
+
+    setActiveCategory(document.getElementById("favoritesButton"));
+
     selectedFolder = null;
 
     document.getElementById("pageTitle").textContent = "Favorites";
@@ -636,6 +643,16 @@ function selectFavorites() {
 
     renderSongs(favoriteSongs);
     updateSongCount(favoriteSongs);
+}
+
+function setActiveCategory(activeButton) {
+    document.querySelectorAll("#sidebar .list-group-item").forEach(button => {
+        button.classList.remove("active", "bg-primary", "text-white");
+        button.classList.add("bg-dark", "text-light");
+    });
+
+    activeButton.classList.remove("bg-dark", "text-light");
+    activeButton.classList.add("active", "bg-primary", "text-white");
 }
 
 // Automatically advance when song ends
