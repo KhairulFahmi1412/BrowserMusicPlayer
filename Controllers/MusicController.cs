@@ -86,5 +86,15 @@ namespace BrowserMusicPlayer.Controllers
 
             return Json(folders);
         }
+
+        [Authorize(Roles = "Admin")]
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult RescanLibrary()
+        {
+            _musicLibrary.ScanLibrary();
+
+            return RedirectToAction("Index");
+        }
     }
 }

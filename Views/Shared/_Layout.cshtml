@@ -15,7 +15,6 @@
     <header>
 
         <nav class="navbar navbar-expand-sm navbar-dark bg-dark border-bottom border-secondary mb-3">
-
             <div class="container-fluid position-relative">
 
                 <!-- Website Title (Centered) -->
@@ -30,26 +29,41 @@
                          height="48" />
 
                     <span>KaiTo's Music Player</span>
-
                 </a>
 
-                <!-- Logout Button -->
-                @if (User.Identity?.IsAuthenticated == true)
-                {
-                    <div class="position-absolute end-0">
+                <!-- Right-side buttons -->
+                <div class="position-absolute end-0 d-flex align-items-center gap-2 me-3">
+
+                    <!-- Rescan Button -->
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <form asp-controller="Music"
+                              asp-action="RescanLibrary"
+                              method="post">
+
+                            <button type="submit" class="btn btn-outline-info btn-sm">
+                                <i class="bi bi-arrow-clockwise me-1"></i>
+                                Rescan Library
+                            </button>
+                        </form>
+                    }
+
+                    <!-- Logout Button -->
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
                         <form asp-controller="Account"
                               asp-action="Logout"
                               method="post">
+
                             <button type="submit" class="btn btn-outline-danger btn-sm">
                                 <i class="bi bi-box-arrow-right me-1"></i>
                                 Logout
                             </button>
                         </form>
-                    </div>
-                }
+                    }
 
+                </div>
             </div>
-
         </nav>
 
     </header>
