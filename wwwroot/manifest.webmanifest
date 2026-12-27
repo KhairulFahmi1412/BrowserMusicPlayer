@@ -1,0 +1,23 @@
+{
+  "id": "/",
+  "name": "KaiTo's Music Player",
+  "short_name": "KaiTo Music",
+  "description": "Personal music library and player",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#212529",
+  "theme_color": "#212529",
+  "icons": [
+    {
+      "src": "/images/pwa-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/images/pwa-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
