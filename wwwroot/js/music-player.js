@@ -12,9 +12,7 @@ let activeCollection = [];
 
 let isFavoritesView = false;
 
-let favoriteSongIds = JSON.parse(
-    localStorage.getItem("favoriteSongIds") || "[]"
-);
+let favoriteSongIds = [];
 
 const audioPlayer = document.getElementById("audioPlayer");
 const songList = document.getElementById("songList");
@@ -561,29 +559,53 @@ function playFolder(shuffle) {
     document.getElementById("playbackStatus").textContent =
         `Shuffle: ${isShuffleEnabled ? "On" : "Off"} | Repeat: ${repeatMode}`;
 }
+async function toggleFavorite(songId) {
 
-function toggleFavorite(songId) {
+    const isCurrentlyFavorite = favoriteSongIds.includes(songId);
 
-    if (favoriteSongIds.includes(songId)) {
+    const url = isCurrentlyFavorite
+        ? "/Favorites/Remove"
+        : "/Favorites/Add";
 
-        favoriteSongIds = favoriteSongIds.filter(
-            id => id !== songId
-        );
+    try {
+
+        const response = await fetch(url, {
+            method: isCurrentlyFavorite ? "DELETE" : "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "RequestVerificationToken": document.querySelector(
+                    'input[name="__RequestVerificationToken"]'
+                ).value
+            },
+            body: JSON.stringify({ songId: songId })
+        });
+
+        if (!response.ok) {
+            throw new Error("Failed to update favorite.");
+        }
+
+        if (isCurrentlyFavorite) {
+
+            favoriteSongIds = favoriteSongIds.filter(
+                id => id !== songId
+            );
+
+        }
+        else {
+
+            favoriteSongIds.push(songId);
+
+        }
+
+        refreshCurrentView();
 
     }
-    else {
+    catch (error) {
 
-        favoriteSongIds.push(songId);
+        console.error("Error updating favorite:", error);
+        alert("Unable to update favorite. Please try again.");
 
     }
-
-    localStorage.setItem(
-        "favoriteSongIds",
-        JSON.stringify(favoriteSongIds)
-    );
-
-    // Refresh the current song listing
-    refreshCurrentView();
 }
 
 function refreshCurrentView() {
@@ -653,6 +675,26 @@ function selectFavorites() {
     updateSongCount(favoriteSongs);
 }
 
+async function loadFavorites() {
+
+    try {
+
+        const response = await fetch("/Favorites/Get");
+
+        if (!response.ok) {
+            throw new Error("Failed to load favorites.");
+        }
+
+        favoriteSongIds = await response.json();
+
+    }
+    catch (error) {
+
+        console.error("Error loading favorites:", error);
+
+    }
+}
+
 function setActiveCategory(activeButton) {
     document.querySelectorAll("#sidebar .list-group-item").forEach(button => {
         button.classList.remove("active", "bg-primary", "text-white");
@@ -716,4 +758,12 @@ function applySearch() {
 searchInput.addEventListener("input", applySearch);
 
 // Initialize
-loadSongs();
+async function initializePlayer() {
+
+    await loadFavorites();
+
+    await loadSongs();
+
+}
+
+initializePlayer();

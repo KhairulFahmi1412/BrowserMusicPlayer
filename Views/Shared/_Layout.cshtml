@@ -96,6 +96,10 @@
         </main>
     </div>
 
+    <form id="antiForgeryForm" class="d-none">
+        @Html.AntiForgeryToken()
+    </form>
+
     <footer class="border-top border-secondary text-secondary">
         <div class="container">
             &copy; 2026 - BrowserMusicPlayer - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
