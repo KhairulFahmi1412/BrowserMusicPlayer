@@ -16,6 +16,7 @@ services:
     environment:
       ASPNETCORE_ENVIRONMENT: Production
       ASPNETCORE_HTTP_PORTS: 8080
+      ConnectionStrings__MusicPlayerDb: "Host=music-player-db;Port=5432;Database=musicplayer;Username=musicplayer_user;Password=${MUSIC_DB_PASSWORD}"
 
     volumes:
       - "${HOST_MUSIC_FOLDER}:/music:ro"

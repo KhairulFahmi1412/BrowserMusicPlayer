@@ -1,9 +1,11 @@
 
+using BrowserMusicPlayer.Data;
 using BrowserMusicPlayer.Services;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication.OpenIdConnect;
-using Microsoft.IdentityModel.Protocols.OpenIdConnect;
 using Microsoft.AspNetCore.HttpOverrides;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Protocols.OpenIdConnect;
 using System.Net;
 
 var envPath = Path.Combine(Directory.GetCurrentDirectory(), ".env");
@@ -14,6 +16,11 @@ if (File.Exists(envPath))
 }
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddDbContext<MusicPlayerDbContext>(options =>
+    options.UseNpgsql(
+        builder.Configuration.GetConnectionString("MusicPlayerDb")
+    ));
 
 builder.Services.Configure<ForwardedHeadersOptions>(options =>
 {
@@ -109,13 +116,13 @@ builder.Services
 
 var app = builder.Build();
 
-//using (var scope = app.Services.CreateScope())
-//{
-//    var dbContext = scope.ServiceProvider
-//        .GetRequiredService<MusicPlayerDbContext>();
+using (var scope = app.Services.CreateScope())
+{
+    var dbContext = scope.ServiceProvider
+        .GetRequiredService<MusicPlayerDbContext>();
 
-//    dbContext.Database.Migrate();
-//}
+    dbContext.Database.Migrate();
+}
 
 if (!app.Environment.IsDevelopment())
 {
