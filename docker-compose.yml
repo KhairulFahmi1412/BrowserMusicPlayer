@@ -25,8 +25,32 @@ services:
 
     networks:
       - cloudflare-network
+      - music-player-network
+
+  music-player-db:
+    image: postgres:16
+    container_name: music-player-db
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: musicplayer
+      POSTGRES_USER: musicplayer_user
+      POSTGRES_PASSWORD: ${MUSIC_DB_PASSWORD}
+
+    volumes:
+      - music-player-db-data:/var/lib/postgresql/data
+
+    networks:
+      - music-player-network
 
 networks:
   cloudflare-network:
     external: true
     name: cloudflare-network
+
+  music-player-network:
+    driver: bridge
+    internal: true
+
+volumes:
+  music-player-db-data:
