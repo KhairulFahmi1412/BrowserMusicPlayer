@@ -1,5 +1,6 @@
 
 using BrowserMusicPlayer.Data;
+using BrowserMusicPlayer.Models;
 using BrowserMusicPlayer.Services;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication.OpenIdConnect;
@@ -112,6 +113,35 @@ builder.Services
 
         options.TokenValidationParameters.NameClaimType = "name";
         options.TokenValidationParameters.RoleClaimType = "role";
+
+        options.Events.OnTokenValidated = async context =>
+        {
+            var subject = context.Principal?.FindFirst("sub")?.Value;
+
+            if (string.IsNullOrWhiteSpace(subject))
+            {
+                context.Fail("SSO subject claim is missing.");
+                return;
+            }
+
+            var dbContext = context.HttpContext.RequestServices
+                .GetRequiredService<MusicPlayerDbContext>();
+
+            var userExists = await dbContext.MusicUsers
+                .AnyAsync(u => u.Subject == subject);
+
+            if (!userExists)
+            {
+                var newUser = new MusicUser
+                {
+                    Subject = subject
+                };
+
+                dbContext.MusicUsers.Add(newUser);
+
+                await dbContext.SaveChangesAsync();
+            }
+        };
     });
 
 var app = builder.Build();
