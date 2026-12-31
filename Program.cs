@@ -23,6 +23,8 @@ builder.Services.AddDbContext<MusicPlayerDbContext>(options =>
         builder.Configuration.GetConnectionString("MusicPlayerDb")
     ));
 
+builder.Services.AddScoped<IFavoritesService, FavoritesService>();
+
 builder.Services.Configure<ForwardedHeadersOptions>(options =>
 {
     options.ForwardedHeaders =
