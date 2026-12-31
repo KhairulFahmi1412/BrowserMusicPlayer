@@ -45,6 +45,41 @@ namespace BrowserMusicPlayer.Migrations
 
                     b.ToTable("MusicUsers");
                 });
+
+            modelBuilder.Entity("BrowserMusicPlayer.Models.UserFavorite", b =>
+                {
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("SongId")
+                        .HasMaxLength(1024)
+                        .HasColumnType("character varying(1024)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasDefaultValueSql("CURRENT_TIMESTAMP");
+
+                    b.HasKey("UserId", "SongId");
+
+                    b.ToTable("UserFavorites");
+                });
+
+            modelBuilder.Entity("BrowserMusicPlayer.Models.UserFavorite", b =>
+                {
+                    b.HasOne("BrowserMusicPlayer.Models.MusicUser", "User")
+                        .WithMany("Favorites")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("BrowserMusicPlayer.Models.MusicUser", b =>
+                {
+                    b.Navigation("Favorites");
+                });
 #pragma warning restore 612, 618
         }
     }
